@@ -1,0 +1,228 @@
+/* pastel theme colors */
+:root {
+    --page: #F5F3FF;
+    --text: #2D3047;
+    --ink: #1E1B4B;
+    --mist: #EEF0FF;
+    --periwinkle-light: #C7D2FE;
+    --periwinkle: #A5B4FC;
+    --periwinkle-dark: #8EA0FA;
+    --peach: #FFD6A5;
+    --peach-dark: #FFC785;
+    --peach-line: #FFB37C;
+    --peach-ink: #4A2C0F;
+    --radius: 16px;
+}
+
+body {
+    background: var(--page);
+    color: var(--text);
+}
+
+.card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(94, 96, 206, 0.15);
+}
+
+.card-header,
+.card-footer {
+    background: #fff;
+    border-color: var(--mist);
+}
+
+.card-header {
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.card-footer {
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* buttons and badge */
+.btn-pastel,
+.btn-accent {
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-pastel {
+    background: var(--periwinkle);
+    color: var(--ink);
+}
+
+.btn-pastel:hover,
+.btn-pastel:focus {
+    background: var(--periwinkle-dark);
+    color: var(--ink);
+}
+
+.btn-accent {
+    background: var(--peach);
+    color: var(--peach-ink);
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background: var(--peach-dark);
+    color: var(--peach-ink);
+}
+
+.badge_accent {
+    background: var(--peach);
+    color: var(--peach-ink);
+    font-weight: 600;
+}
+
+/* layout: start button and the two boxes are centered on the page */
+.btn_start,
+.quiz_box,
+.score_box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* quiz box and score box: hidden by default, shown with .active */
+.quiz_box,
+.score_box {
+    width: 550px;
+    transform: translate(-50%, -50%) scale(0.7);
+    transition: all 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.quiz_box.active,
+.score_box.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* quiz box */
+.quiz_box header .title,
+.quiz_box .question_text {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.quiz_box .option_list {
+    padding: 18px 0;
+}
+
+.quiz_box .option_list .option {
+    border: 1px solid var(--periwinkle-light);
+    background: #fff;
+    border-radius: 5px;
+    padding: 8px 15px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.quiz_box .option_list .option:hover {
+    color: var(--ink);
+    background: var(--mist);
+    border-color: var(--periwinkle);
+}
+
+.quiz_box .option_list .option.correct {
+    color: #065F46;
+    background: #D1FAE5;
+    border-color: #A7F3D0;
+}
+
+.quiz_box .option_list .option.incorrect {
+    color: #9F1239;
+    background: #FFE4E6;
+    border-color: #FECDD3;
+}
+
+.quiz_box .option_list .option.disabled {
+    pointer-events: none;
+}
+
+.quiz_box .next_btn {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+}
+
+.quiz_box .next_btn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.quiz_box footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* timer */
+.quiz_box header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.quiz_box header .timer {
+    display: flex;
+    align-items: center;
+    background: var(--periwinkle-light);
+    color: var(--ink);
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 15px;
+}
+
+.quiz_box header .timer .time_text {
+    font-size: 14px;
+}
+
+.quiz_box header .timer .time_second {
+    background: var(--peach);
+    color: var(--peach-ink);
+    border-radius: 3px;
+    padding: 3px;
+    margin-left: 3px;
+    width: 25px;
+    text-align: center;
+}
+
+.quiz_box header .time_line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--peach-line);
+}
+
+/* score box */
+.score_box {
+    align-items: center;
+    padding: 30px;
+}
+
+.score_box .icon {
+    font-size: 90px;
+    color: var(--periwinkle-dark);
+    margin-bottom: 10px;
+}
+
+.score_box .score_text {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
